@@ -7,8 +7,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/render_leiden.py'
-      - 'scripts/render_dusk.py'
+      - 'scripts/render_leiden_cinema.py'
+      - 'assets/**'
       - '.github/workflows/leiden.yml'
 
 permissions:
@@ -28,18 +28,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install renderer dependencies
-        run: python -m pip install --quiet pillow astronomy-engine==2.1.19
+      - name: Install compositor dependencies
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pip install --quiet pillow numpy astronomy-engine==2.1.19
 
-      - name: Render Leiden canal scene
+      - name: Composite live Leiden dusk cinema
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # A failed refresh must leave the last successful output intact.
           for delay in 0 15 45; do
             sleep "$delay"
-            if python scripts/render_leiden.py --out dist; then
-              python scripts/render_dusk.py
+            if python scripts/render_leiden_cinema.py --assets assets --out dist; then
               exit 0
             fi
           done
@@ -51,7 +52,7 @@ jobs:
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add quiet.gif quiet.png leiden.gif caption-dark.svg caption-light.svg state.json
-          git commit -m "chore: update leiden scene"
+          git add dusk.webp dusk.png caption-dark.svg caption-light.svg state.json
+          git commit -m "chore: update leiden dusk cinema"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output

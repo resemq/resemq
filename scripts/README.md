@@ -1,20 +1,17 @@
-# The canal at dusk
+# Leiden at dusk
 
-The [Leiden workflow](../.github/workflows/leiden.yml) runs every two hours. Both scenes use the same snapshot in [state.json](https://raw.githubusercontent.com/resemq/resemq/output/state.json). The original floating houses and weather captions remain available on the output branch.
+The [Leiden workflow](../.github/workflows/leiden.yml) runs every two hours and publishes `dusk.webp`, `dusk.png`, weather captions, and [state.json](https://raw.githubusercontent.com/resemq/resemq/output/state.json) to the `output` branch.
 
-- [Open-Meteo](https://open-meteo.com/) provides the current weather in Leiden. Clouds, mist, rain, ripples and snow change while the sky stays at dusk.
-- [Astronomy Engine](https://github.com/cosinekitty/astronomy) calculates the Moon’s phase at render time. Its position over the bridge is artistic.
-- Eleven windows follow the last eleven days in GitHub’s contribution calendar, starting with the left attic today. One or two contributions light a window amber and three or more make it brighter. The extra ground-floor window echoes recent activity.
-- The tree and foreground foliage follow the local season in the Netherlands.
+- Master film (`assets/master_768.mp4`) and reduced-motion still (`assets/master_hero_960.png`) are rendered in Blender 5.3 with matching hardware-Z layer masks (`assets/masks_384.npz`) and 3D-tracked window and moon coordinates (`assets/tracks.json`).
+- [Open-Meteo](https://open-meteo.com/) drives live Leiden weather (clouds, rain and canal ripples, snow, and golden-hour tint), masked strictly outside the open attic window.
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) calculates the current Moon phase.
+- Eleven facade windows reflect the last eleven days of GitHub contributions (amber for 1-2 commits, warm gold for 3+).
 
-Run these from the repository root with Python 3.12 and Pillow.
+Run from the repository root with Python 3.12 and `ffmpeg`:
 
 ```sh
-python -m pip install pillow astronomy-engine==2.1.19
-python scripts/render_leiden.py --out dist
-python scripts/render_dusk.py
+python -m pip install pillow numpy astronomy-engine==2.1.19
+python scripts/render_leiden_cinema.py --assets assets --out dist
 ```
 
-Set `GITHUB_TOKEN` to use live contributions locally. Local runs can use sample data offline. GitHub Actions retries failed requests and leaves the last successful output in place if a source remains unavailable.
-
-The profile uses `quiet.gif` and the matching reduced-motion `quiet.png` on the output branch. The copies on main preserve the original artwork.
+Set `GITHUB_TOKEN` to fetch live contribution counts locally; offline runs fall back to sample data.
