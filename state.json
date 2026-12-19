@@ -1,0 +1,33 @@
+{
+  "updated_utc": "2026-12-19T07:12:38Z",
+  "leiden_local": "2026-12-19 08:12 CET",
+  "mode": "rain",
+  "season": "winter",
+  "moon_phase": 0.319,
+  "weather": {
+    "temp": 8.1,
+    "code": 51,
+    "is_day": false,
+    "cloud": 100,
+    "precip": 0.05,
+    "time": "2026-12-19T08:00",
+    "sunrise": "2026-12-19T08:47",
+    "sunset": "2026-12-19T16:30"
+  },
+  "commit_levels": [
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "caption": "leiden, 8\u00b0c drizzle",
+  "banner_webp_mb": 4.67,
+  "banner_webp_q": 74
+}
