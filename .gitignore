@@ -1,4 +1,5 @@
 .worktrees/
 .superpowers/
-dist/
 __pycache__/
+renderer/build/
+.ruff_cache/
